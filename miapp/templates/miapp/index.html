@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestor de Tareas - Login</title>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Space+Grotesk:wght@400;500;700" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#1919e6", "background-light": "#f6f6f8", "background-dark": "#111121"}, fontFamily: {display: "Space Grotesk"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}}}};</script>
+<style>
+      .bg-planet {
+        background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBxa-VoOPrsuqpIRXyYHV7l8B1aE0aodfnCRUtOWS71iXdJusAbiXT4Mv4n0FC0lzYxJOT3amTs60NT7yxfLiQ6_-ieYDtGZ0P_9tMqi36JLLb-g36JxDnX8gG-mPxyVczVyt_MvQP_8Q6jcgpp2jPO_XIba2zE7WAMB82Zfg4G8YP7IkfQ_3Em0C3h0ikZFcjRDupGJ8SkuCS5aQjR5sCPnHcEYH94SJTwEhznSh0_WJrwFe6POmFuG9vqs7V44K4UKGNOHD-jcw");
+      }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+<div class="relative flex min-h-screen w-full items-center justify-center overflow-hidden p-4">
+<div class="absolute inset-0 z-0 bg-planet bg-cover bg-center opacity-30"></div>
+<main class="relative z-10 flex w-full max-w-md flex-col items-center justify-center space-y-8 rounded-xl bg-background-light/80 p-8 shadow-2xl backdrop-blur-md dark:bg-background-dark/80 md:p-12">
+    
+    {% if user.is_authenticated %}
+    <div class="text-center">
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Gestor de Tareas</h1>
+        <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Bienvenido, {{ user.username }}</p>
+    </div>
+    
+    <div class="w-full space-y-6">
+        <a href="{% url 'perfil' %}" class="block w-full rounded-lg bg-primary py-3 px-4 text-center text-base font-bold text-white transition-transform duration-200 hover:scale-105 active:scale-95">
+            Mi Perfil
+        </a>
+        <a href="{% url 'crear_tarea' %}" class="block w-full rounded-lg bg-primary py-3 px-4 text-center text-base font-bold text-white transition-transform duration-200 hover:scale-105 active:scale-95">
+            Crear Nueva Tarea
+        </a>
+        <a href="{% url 'listar_productos' %}" class="block w-full rounded-lg bg-green-600 py-3 px-4 text-center text-base font-bold text-white transition-transform duration-200 hover:scale-105 active:scale-95">
+            Ver Catálogo de Productos
+        </a>
+        
+        {% if tareas %}
+            <div class="space-y-4">
+                {% for tarea in tareas %}
+                <div class="rounded-lg bg-background-light/50 p-4 ring-1 ring-inset ring-gray-300/50 dark:bg-background-dark/50 dark:ring-white/10">
+                    <h3 class="font-bold text-gray-900 dark:text-white">{{ tarea.titulo }}</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">{{ tarea.descripcion }}</p>
+                    <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Creada: {{ tarea.fecha_creacion }}</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Estado: {% if tarea.completada %}Completada{% else %}Pendiente{% endif %}</p>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center text-gray-600 dark:text-gray-400">No hay tareas disponibles.</p>
+        {% endif %}
+        
+        <a href="{% url 'logout' %}" class="block w-full rounded-lg bg-red-600 py-3 px-4 text-center text-base font-bold text-white transition-transform duration-200 hover:scale-105 active:scale-95">
+            Cerrar Sesión
+        </a>
+    </div>
+    
+    {% else %}
+    <div class="text-center">
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Gestor de Tareas</h1>
+        <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Inicia sesión para acceder a tus tareas</p>
+    </div>
+    
+    <form class="w-full space-y-6" method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <div class="space-y-2">
+            <label class="sr-only" for="username">Usuario</label>
+            <input class="w-full rounded-full border-none bg-background-light/50 p-4 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10" id="username" name="username" placeholder="Usuario" type="text" required/>
+        </div>
+        <div class="space-y-2">
+            <label class="sr-only" for="password">Contraseña</label>
+            <input class="w-full rounded-full border-none bg-background-light/50 p-4 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10" id="password" name="password" placeholder="Contraseña" type="password" required/>
+        </div>
+        <button class="w-full rounded-lg bg-primary py-3 px-4 text-base font-bold text-white transition-transform duration-200 hover:scale-105 active:scale-95" type="submit">
+            Iniciar Sesión
+        </button>
+    </form>
+    
+    <p class="text-xs text-gray-500 dark:text-gray-400">¿No tienes una cuenta? <a class="font-medium text-primary hover:underline" href="{% url 'registro' %}">Regístrate</a></p>
+    {% endif %}
+</main>
+</div>
+</body>
+</html>

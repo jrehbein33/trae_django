@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link rel="stylesheet" as="style" onload="this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Space+Grotesk:wght@400;500;700">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#1919e6", "background-light": "#f6f6f8", "background-dark": "#111121"}, fontFamily: {display: "Space Grotesk"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}}}};</script>
+    <style>
+        .error-shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        .field-error {
+            border-color: #f56565 !important;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200 min-h-screen flex items-center justify-center">
+    <div class="container mx-auto max-w-md px-4 py-8">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-center text-gray-900 dark:text-white mb-8">Crear Cuenta</h1>
+            
+            <form method="post" id="registroForm" class="space-y-6">
+                {% csrf_token %}
+                
+                {% if error_message %}
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative error-shake dark:bg-red-900 dark:text-red-200" role="alert">
+                    <span class="block sm:inline">{{ error_message }}</span>
+                </div>
+                {% endif %}
+                
+                <div class="space-y-2">
+                    <label for="username" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Nombre de usuario</label>
+                    <input type="text" id="username" name="username" required 
+                        class="w-full rounded-full border-none bg-background-light/50 p-4 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10"
+                        data-validate="required"
+                        autocomplete="username">
+                    <div class="hidden text-red-500 text-sm mt-1 error-message"></div>
+                </div>
+                
+                <div class="space-y-2">
+                    <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Correo electrónico</label>
+                    <input type="email" id="email" name="email" required 
+                        class="w-full rounded-full border-none bg-background-light/50 p-4 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10"
+                        data-validate="email"
+                        autocomplete="email">
+                    <div class="hidden text-red-500 text-sm mt-1 error-message"></div>
+                </div>
+                
+                <div class="space-y-2">
+                    <label for="password1" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Contraseña</label>
+                    <input type="password" id="password1" name="password1" required
+                        class="w-full rounded-full border-none bg-background-light/50 p-4 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10"
+                        data-validate="required"
+                        autocomplete="new-password">
+                    <div class="hidden text-red-500 text-sm mt-1 error-message"></div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        La contraseña debe tener al menos 8 caracteres.
+                    </p>
+                </div>
+                
+                <div class="space-y-2">
+                    <label for="password2" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Confirmar contraseña</label>
+                    <input type="password" id="password2" name="password2" required
+                        class="w-full rounded-full border-none bg-background-light/50 p-4 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10"
+                        data-validate="match-password"
+                        autocomplete="new-password">
+                    <div class="hidden text-red-500 text-sm mt-1 error-message"></div>
+                </div>
+                
+                <button type="submit" class="w-full rounded-full bg-primary py-3 px-6 text-white hover:bg-blue-700 transition-colors">
+                    Crear cuenta
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-600 dark:text-gray-400">¿Ya tienes una cuenta? <a href="{% url 'login' %}" class="text-primary hover:underline">Iniciar sesión</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('registroForm');
+        
+        form.addEventListener('submit', function(e) {
+            let isValid = true;
+            const inputs = form.querySelectorAll('[data-validate]');
+            
+            inputs.forEach(input => {
+                const errorDiv = input.nextElementSibling;
+                const validateType = input.getAttribute('data-validate');
+                
+                if (validateType === 'required' && !input.value.trim()) {
+                    isValid = false;
+                    input.classList.add('field-error');
+                    errorDiv.textContent = 'Este campo es obligatorio';
+                    errorDiv.classList.remove('hidden');
+                } else if (validateType === 'email' && input.value.trim() && !isValidEmail(input.value)) {
+                    isValid = false;
+                    input.classList.add('field-error');
+                    errorDiv.textContent = 'Ingresa un correo electrónico válido';
+                    errorDiv.classList.remove('hidden');
+                } else if (validateType === 'match-password') {
+                    const password1 = document.getElementById('password1').value;
+                    if (input.value !== password1) {
+                        isValid = false;
+                        input.classList.add('field-error');
+                        errorDiv.textContent = 'Las contraseñas no coinciden';
+                        errorDiv.classList.remove('hidden');
+                    } else {
+                        input.classList.remove('field-error');
+                        errorDiv.classList.add('hidden');
+                    }
+                } else {
+                    input.classList.remove('field-error');
+                    errorDiv.classList.add('hidden');
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+            }
+        });
+        
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+    });
+    </script>
+</body>
+</html>

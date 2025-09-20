@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link rel="stylesheet" as="style" onload="this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Space+Grotesk:wght@400;500;700">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#1919e6", "background-light": "#f6f6f8", "background-dark": "#111121"}, fontFamily: {display: "Space Grotesk"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}}}};</script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                <!-- Cabecera del perfil -->
+                <div class="bg-primary/10 dark:bg-primary/20 p-6">
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center text-white text-3xl font-bold">
+                            {{ user.username|slice:":1"|upper }}
+                        </div>
+                        <div>
+                            <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">{{ user.username }}</h1>
+                            <p class="text-gray-600 dark:text-gray-300">{{ user.email }}</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Miembro desde: {{ user.date_joined|date:"d/m/Y" }}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contenido del perfil -->
+                <div class="p-6">
+                    {% if messages %}
+                    <div class="mb-6">
+                        {% for message in messages %}
+                        <div class="{% if message.tags == 'success' %}bg-green-100 border-green-400 text-green-700 dark:bg-green-900 dark:text-green-200{% else %}bg-red-100 border-red-400 text-red-700 dark:bg-red-900 dark:text-red-200{% endif %} px-4 py-3 rounded relative border" role="alert">
+                            <span class="block sm:inline">{{ message }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Información del usuario -->
+                        <div>
+                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Información personal</h2>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Nombre de usuario</p>
+                                    <p class="font-medium">{{ user.username }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Correo electrónico</p>
+                                    <p class="font-medium">{{ user.email }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Último acceso</p>
+                                    <p class="font-medium">{{ user.last_login|date:"d/m/Y H:i" }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Formulario de actualización -->
+                        <div>
+                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Actualizar información</h2>
+                            <form method="post" class="space-y-4">
+                                {% csrf_token %}
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Correo electrónico</label>
+                                    <input type="email" id="email" name="email" value="{{ user.email }}" 
+                                        class="w-full rounded-full border-none bg-background-light/50 p-3 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10">
+                                </div>
+                                <div>
+                                    <label for="current_password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Contraseña actual</label>
+                                    <input type="password" id="current_password" name="current_password" 
+                                        class="w-full rounded-full border-none bg-background-light/50 p-3 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10">
+                                </div>
+                                <div>
+                                    <label for="new_password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nueva contraseña (dejar en blanco para mantener la actual)</label>
+                                    <input type="password" id="new_password" name="new_password" 
+                                        class="w-full rounded-full border-none bg-background-light/50 p-3 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10">
+                                </div>
+                                <div>
+                                    <label for="confirm_password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Confirmar nueva contraseña</label>
+                                    <input type="password" id="confirm_password" name="confirm_password" 
+                                        class="w-full rounded-full border-none bg-background-light/50 p-3 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10">
+                                </div>
+                                <button type="submit" class="rounded-full bg-primary py-2 px-4 text-white hover:bg-blue-700 transition-colors">
+                                    Actualizar perfil
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pie del perfil -->
+                <div class="border-t border-gray-200 dark:border-gray-700 p-6">
+                    <div class="flex justify-between items-center">
+                        <a href="{% url 'index' %}" class="text-primary hover:underline">Volver al inicio</a>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300">
+                                Cerrar sesión
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

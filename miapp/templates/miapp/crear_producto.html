@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Crear Nuevo Producto</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Space+Grotesk:wght@400;500;700" onload="this.rel='stylesheet'" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#1919e6", "background-light": "#f6f6f8", "background-dark": "#111121"}, fontFamily: {display: "Space Grotesk"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}}}};</script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+    <div class="container mx-auto max-w-2xl px-4 py-8">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Crear Nuevo Producto</h1>
+            <p class="mt-2 text-gray-600 dark:text-gray-400">Completa el formulario para añadir un producto al catálogo</p>
+        </header>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="space-y-2">
+                <label for="nombre" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Nombre del Producto</label>
+                <input type="text" id="nombre" name="nombre" required 
+                    class="w-full rounded-full border-none bg-background-light/50 p-4 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10">
+            </div>
+            
+            <div class="space-y-2">
+                <label for="descripcion" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Descripción</label>
+                <textarea id="descripcion" name="descripcion" rows="4" required
+                    class="w-full rounded-3xl border-none bg-background-light/50 p-4 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10"></textarea>
+            </div>
+            
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div class="space-y-2">
+                    <label for="precio" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Precio</label>
+                    <input type="number" id="precio" name="precio" step="0.01" min="0" required
+                        class="w-full rounded-full border-none bg-background-light/50 p-4 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10">
+                </div>
+                
+                <div class="space-y-2">
+                    <label for="stock" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Stock</label>
+                    <input type="number" id="stock" name="stock" min="0" required
+                        class="w-full rounded-full border-none bg-background-light/50 p-4 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10">
+                </div>
+            </div>
+            
+            <div class="space-y-2">
+                <label for="imagen" class="block text-sm font-medium text-gray-700 dark:text-gray-300">URL de la Imagen (opcional)</label>
+                <input type="url" id="imagen" name="imagen"
+                    class="w-full rounded-full border-none bg-background-light/50 p-4 text-gray-900 placeholder-gray-500 ring-1 ring-inset ring-gray-300/50 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-background-dark/50 dark:text-white dark:placeholder-gray-400 dark:ring-white/10"
+                    placeholder="https://ejemplo.com/imagen.jpg">
+            </div>
+            
+            <div class="flex justify-end space-x-4 pt-4">
+                <a href="{% url 'listar_productos' %}" class="rounded-full bg-gray-500 py-3 px-6 text-white hover:bg-gray-600">Cancelar</a>
+                <button type="submit" class="rounded-full bg-primary py-3 px-6 text-white hover:bg-blue-700">Guardar Producto</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
